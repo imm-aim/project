@@ -1,0 +1,188 @@
+/* Страница манги */
+.manga {
+  max-width: 860px; 
+  margin: 0 auto; 
+  padding: 32px 36px 36px;
+  background: var(--panel); 
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+}
+
+/* обложка и название */
+.manga-cover {
+  display: block; 
+  width: min(240px, 60%); 
+  aspect-ratio: 2 / 3; 
+  object-fit: cover;
+  margin: 0 auto 16px; 
+  border-radius: 16px;
+  border: 1px solid var(--line); 
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .6);
+}
+.manga-title { 
+  text-align: center; 
+  font-family: var(--font-head); 
+  font-weight: 400; 
+  font-size: 1.8rem; 
+  color: var(--white); 
+}
+
+/* строка с информацией */
+.manga-meta {
+  display: grid; 
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 12px;
+  margin: 18px 0 22px; padding: 16px 0;
+  border-top: 1px solid var(--line); 
+  border-bottom: 1px solid var(--line); 
+  text-align: center;
+}
+.manga-meta dt { 
+  font-size: .8rem; 
+  color: var(--steel); 
+}
+.manga-meta dd { 
+  font-size: .95rem; 
+  color: var(--white); 
+}
+.manga-meta dt img { 
+  display: inline-block; 
+  width: 13px; 
+  height: 13px; 
+  margin-right: 4px; 
+  vertical-align: -2px; 
+}
+
+/* переключатель «О тайтле / Главы» */
+.m-tabs { 
+  display: grid; 
+  grid-template-columns: 1fr 1fr; 
+  gap: 10px; 
+  margin-bottom: 20px; }
+.m-tabs .btn { width: 100%; }
+.m-tabs .btn.on { 
+  background: #da4008; 
+  color: #fff; 
+}
+
+.m-about p { margin-bottom: 16px; }
+.tags { 
+  display: flex; 
+  flex-wrap: wrap; 
+  gap: 8px; 
+}
+.tag { 
+  padding: 4px 12px; 
+  font-size: .85rem; 
+  color: var(--steel); 
+  border: 1px solid var(--steel); 
+  border-radius: 8px; 
+}
+
+/* список глав */
+.ch-list { border-top: 1px solid var(--line); }
+.ch-row {
+  display: flex; 
+  align-items: center; 
+  justify-content: space-between;
+  width: 100%; padding: 14px 6px;
+  font: 500 1.05rem var(--font-body); 
+  color: var(--text); text-align: left;
+  background: none; 
+  border: 0; 
+  border-bottom: 1px solid var(--line); 
+  cursor: pointer;
+  transition: color .2s, padding-left .2s;
+}
+.ch-row:hover { 
+  color: var(--white); 
+  padding-left: 14px; 
+}
+.ch-arrow { color: var(--steel); }
+
+/* читалка */
+/* в режиме чтения обложка, название и строка с инфо скрываются, остаётся только читалка */
+.manga.reading { padding: 14px 18px 20px; }
+.manga.reading > .manga-cover,
+.manga.reading > .manga-title,
+.manga.reading > .manga-meta { display: none; }
+
+.reader { 
+  --topbar-h: 62px; 
+  --bar-h: 58px; 
+  scroll-margin-top: 
+  var(--topbar-h); 
+}
+
+/* панель управления «прилипает» под верхним меню, чтобы листать можно было из любого места страницы */
+.rd-bar {
+  position: sticky; 
+  top: var(--topbar-h); 
+  z-index: 5;
+  display: flex; 
+  align-items: center; 
+  gap: 10px; 
+  flex-wrap: wrap;
+  min-height: var(--bar-h); 
+  padding: 8px 0; 
+  margin-bottom: 10px;
+  background: var(--black); 
+  border-bottom: 1px solid var(--line);
+}
+.rd-title { 
+  flex: 1; 
+  min-width: 150px; 
+  text-align: center; 
+  color: var(--steel); 
+}
+.rd-ctrl { 
+  display: flex; 
+  gap: 8px; 
+}
+.rd-bar .btn { 
+  padding: 8px 14px; 
+  font-size: .95rem; 
+}
+
+.rd-stage { 
+  display: grid; 
+  place-items: center; 
+  min-height: 300px; 
+  background: #000; 
+  border: 1px solid var(--line); }
+.rd-stage img { 
+  display: block; 
+  cursor: pointer; }
+/* по высоте: страница целиком помещается в экран, прокручивать не нужно */
+.reader.fit-h .rd-stage img { 
+  width: auto; 
+  height: auto; 
+  max-width: 100%; 
+  max-height: calc(100vh - var(--topbar-h) - var(--bar-h) - 34px); 
+}
+/* по ширине: страница на всю ширину, крупнее; листается колесом, панель остаётся на месте */
+.reader.fit-w .rd-stage img { 
+  width: 100%; 
+  height: auto; 
+}
+.rd-missing { 
+  padding: 40px 20px; 
+  text-align: center; 
+  color: var(--steel); 
+}
+.btn:disabled { 
+  opacity: .35; 
+  cursor: default; 
+  box-shadow: none; 
+  background: 
+  transparent; 
+}
+
+@media (max-width: 700px) {
+  .reader { --bar-h: 104px; }
+  .rd-title { order: 3; flex-basis: 100%; }
+}
+@media (max-width: 600px) {
+  .manga { padding: 20px 16px; }
+  .manga-meta { grid-template-columns: repeat(2, 1fr); }
+}

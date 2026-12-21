@@ -1,0 +1,11 @@
+.my-wrap { max-width: 1200px; margin: 0 auto; padding: 28px 32px 48px; }
+.my-bar { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+.my-bar .page-lead { margin: 0; }
+.tile { position: relative; }
+.tile-count {
+  position: absolute; top: 8px; right: 8px; z-index: 1;
+  padding: 2px 8px; font: 700 .9rem var(--font-body); color: #fff;
+  background: rgba(5, 5, 7, .85); border: 1px solid var(--rank);
+}
+.exam-note { margin-bottom: 12px; color: var(--steel); }
+@media (max-width: 600px) { .my-wrap { padding: 16px; } }

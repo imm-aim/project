@@ -1,0 +1,213 @@
+/* Подключается ПОСЛЕ style.css и переопределяет его для страницы «Пауки» */
+
+/* фон: тёмно-красное свечение вместо фиолетового */
+.bg-vignette {
+  background:
+
+    radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, .9) 100%);
+}
+
+/* ===== ЗАГРУЗКА ===== */
+body.loading { overflow: hidden; }
+
+.loader {
+  position: fixed; inset: 0; z-index: 100; overflow: hidden;
+  background: #000;
+  transition: opacity .9s;
+}
+.loader.done { opacity: 0; pointer-events: none; }
+
+/* паутина проявляется на своём месте: из прозрачной и размытой становится чёткой (задержки = очередь появления) */
+.net {
+  position: absolute; max-width: none;
+  width: 52vmax; height: auto;
+  opacity: 0;
+  filter: blur(8px);                        /* уберите эту строку, если размытие не нужно */
+  animation: fade-in 2s ease-in-out forwards;
+}
+@keyframes fade-in {
+  to { opacity: 1; filter: blur(0); }       /* без размытия: to { opacity: 1; } */
+}
+.n-tl { top: 0;    left: 0;                              animation-delay: .3s; }
+.n-tr { top: 0;    right: 0;  transform: scaleX(-2);     animation-delay: 1.2s; }
+.n-br { bottom: 0; right: 0;  transform: scale(2, -2);  animation-delay: 2.1s; }
+.n-bl { bottom: 0; left: 0;   transform: scaleY(-5);     animation-delay: 3s; }
+/* пятая паутина проявляется одновременно с пауком и лежит под ним */
+.net.n-ml { left: 0; top: -50%; width: auto; height: 78vmin; transform: translateY(50%); animation-duration: 1.4s; animation-delay: 5.4s; }
+
+/* паук ложится поверх сети в центре */
+.loader-spider {
+  position: absolute; left: 50%; top: 50%;
+  width: min(42vmin, 400px);
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 0 18px rgba(255, 255, 255, .25));
+  animation: land 1.4s 5.4s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+@keyframes land {
+  from { opacity: 0; transform: translate(-50%, -62%) scale(.55) rotate(-8deg); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0); }
+}
+
+.loader-text {
+  position: absolute; left: 0; right: 0; bottom: 6vh;
+  text-align: center;
+  font-family: var(--font-head); letter-spacing: .2em; color: var(--steel);
+  text-shadow: 0 0 8px #000, 0 0 16px #000;
+  animation: flicker 2.2s infinite;
+}
+.loader-text b { color: var(--scarlet); font-weight: 400; }
+@keyframes flicker { 0%, 45%, 100% { opacity: 1; } 50% { opacity: .25; } 55% { opacity: 1; } 80% { opacity: .6; } }
+
+/* ===== САЙДБАР ЗЛОДЕЕВ ===== */
+.main-chars a { --c: var(--scarlet); }
+.ava {
+  flex: none; display: grid; place-items: center;
+  width: 42px; height: 42px;
+  font-family: var(--font-head); font-size: 1.2rem; color: var(--scarlet);
+  background: #12111a; border: 1px solid var(--line);
+  transition: border-color .2s, box-shadow .2s;
+}
+.main-chars a:hover .ava { border-color: var(--scarlet); box-shadow: 0 0 10px rgba(208, 20, 58, .5); }
+
+/* квадрат «Хантеры» */
+.hunters {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; aspect-ratio: 1; padding: 12px;
+  color: var(--white);
+  background: radial-gradient(circle at 50% 35%, #2a2a30, #08080a 75%);
+  border: 2px solid var(--steel);
+  transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+.hunters img { width: 75%; }
+.hunters span { font-family: var(--font-head); font-size: 1.5rem; }
+.hunters small { font-size: .8rem; color: var(--steel); }
+.hunters:hover { border-color: var(--scarlet); box-shadow: 0 0 28px rgba(208, 20, 58, .55); transform: translateY(-3px); }
+
+/* ===== ЗАКРЫТЫЙ ДОСТУП ===== */
+.gate {
+  max-width: 520px; margin: 8vh auto 0;
+  padding: 36px 32px; text-align: center;
+  background: var(--panel); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); border-bottom: 4px solid var(--scarlet);
+}
+.eye { display: grid; width: 130px; margin: 0 auto 14px; }
+.eye img { grid-area: 1 / 1; width: 100%; transition: opacity .5s; }
+.eye-open { opacity: 0; }
+.gate.open .eye-closed { opacity: 0; }
+.gate.open .eye-open { opacity: 1; }
+.gate.open .eye { filter: drop-shadow(0 0 12px rgba(208, 20, 58, .7)); }
+.gate h1 { font-family: var(--font-head); font-weight: 400; font-size: 2rem; color: var(--white); margin-bottom: 6px; }
+.gate p { color: var(--steel); }
+.gate form { display: flex; gap: 10px; margin-top: 20px; }
+.gate input {
+  flex: 1; min-width: 0; padding: 10px 14px;
+  font: 500 1rem var(--font-body); color: var(--text);
+  background: #000; border: 2px solid var(--line);
+}
+.gate input:focus { outline: none; border-color: var(--scarlet); }
+.gate-err { min-height: 1.5em; margin-top: 12px; color: var(--scarlet) !important; }
+.gate.shake { animation: shake .4s; }
+@keyframes shake { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+
+@media (max-width: 900px) {
+  .hunters { aspect-ratio: auto; flex-direction: row; justify-content: flex-start; gap: 14px; }
+  .hunters img { width: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .net { animation: none; opacity: 1; filter: none; }
+  .loader-spider, .loader-text { animation: none; opacity: 1; }
+  .loader-spider { transform: translate(-50%, -50%); }
+}
+
+/* ===== ФОН СТРАНИЦ ПАУКОВ ===== */
+/* другая картинка: bg-spiders-spider.jpg (паук на паутине) или bg-spiders-dense.jpg (густая паутина) */
+.bg-chains { background: url("../img/bg-spiders-dense.jpg") center / cover no-repeat; opacity: .55; }
+
+/* ===== ТЕСТ ПО ПАУКАМ ===== */
+/* :not([hidden]) нужен, чтобы блок не показывался до ввода пароля */
+#vault:not([hidden]) {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: calc(100vh - 160px); text-align: center;
+}
+#vault .page-lead { margin-bottom: 28px; }
+
+.quiz {
+  width: min(860px, 100%); min-height: 460px;
+  margin: 0 auto; padding: 40px 48px 44px;
+  display: flex; flex-direction: column; text-align: left;
+  background: var(--panel); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-bottom: 4px solid var(--scarlet);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+}
+.quiz-bar { height: 10px; margin-bottom: 24px; background: var(--line); overflow: hidden; }
+.quiz-bar i { display: block; width: 0; height: 100%; background: var(--gon); box-shadow: 0 0 12px var(--gon); transition: width .5s ease; }
+.quiz-step { margin-bottom: 12px; font-size: 1rem; color: var(--steel); }
+.quiz h2 { margin-bottom: 28px; font-family: var(--font-head); font-weight: 400; font-size: 2rem; line-height: 1.3; color: var(--white); }
+.quiz .answers { gap: 14px; }
+.quiz .answers .btn { width: 100%; padding: 18px 22px; font-size: 1.15rem; }
+.q-form { display: flex; gap: 14px; }
+.q-input {
+  flex: 1; min-width: 0; padding: 16px 18px;
+  font: 500 1.15rem var(--font-body); color: var(--text);
+  background: var(--panel); border: 2px solid var(--line);
+  transition: border-color .2s, background .2s;
+}
+.q-form .btn { padding: 16px 34px; font-size: 1.1rem; }
+.q-input:focus { outline: none; border-color: var(--scarlet); }
+.quiz .btn.ok, .q-input.ok { border-color: #2ea84f; background: rgba(46, 168, 79, .35); }
+.quiz .btn.bad, .q-input.bad { border-color: var(--scarlet); background: rgba(208, 20, 58, .35); }
+.quiz .btn:disabled { cursor: default; }
+.q-msg { margin-bottom: 24px; font-size: 1.15rem; color: var(--steel); }
+
+@media (max-width: 700px) {
+  .quiz { min-height: 0; padding: 24px 18px 28px; }
+  .quiz h2 { font-size: 1.4rem; }
+  .q-form { flex-direction: column; }
+}
+
+/* ===== ЦВЕТ КАЖДОГО ПАУКА ===== */
+/* цвета: меняйте здесь, остальное подхватится само */
+:root {
+  --kuroro: #4f2da0;
+  --nobunaga: #7a82c8;
+  --franklin: #d19f2b;
+  --phinks: #237c36;
+  --kortopi: #333f62;
+  --feitan: #481f64;
+  --shalnark: #b7c46a;
+  --shizuku: #3fb5b0;
+  --machi: #da0fc5;
+  --uvogin: #ba6320;
+  --bonolenov: #3e3d3d;
+  --pakunoda: #5a296d;
+}
+
+/* свечение иконки в сайдбаре (порядок li совпадает с порядком в списке) */
+.main-chars li:nth-child(1)  a { --c: var(--kuroro); }
+.main-chars li:nth-child(2)  a { --c: var(--nobunaga); }
+.main-chars li:nth-child(3)  a { --c: var(--franklin); }
+.main-chars li:nth-child(4)  a { --c: var(--phinks); }
+.main-chars li:nth-child(5)  a { --c: var(--hisoka); }
+.main-chars li:nth-child(6)  a { --c: var(--kortopi); }
+.main-chars li:nth-child(7)  a { --c: var(--feitan); }
+.main-chars li:nth-child(8)  a { --c: var(--shalnark); }
+.main-chars li:nth-child(9)  a { --c: var(--shizuku); }
+.main-chars li:nth-child(10) a { --c: var(--machi); }
+.main-chars li:nth-child(11) a { --c: var(--uvogin); }
+.main-chars li:nth-child(12) a { --c: var(--bonolenov); }
+.main-chars li:nth-child(13) a { --c: var(--pakunoda); }
+
+/* вертикальная полоска у текста на странице паука */
+body[data-spider="kuroro"]    .bio { border-left-color: var(--kuroro)    !important; }
+body[data-spider="nobunaga"]  .bio { border-left-color: var(--nobunaga)  !important; }
+body[data-spider="franklin"]  .bio { border-left-color: var(--franklin)  !important; }
+body[data-spider="phinks"]    .bio { border-left-color: var(--phinks)    !important; }
+body[data-spider="kortopi"]   .bio { border-left-color: var(--kortopi)   !important; }
+body[data-spider="feitan"]    .bio { border-left-color: var(--feitan)    !important; }
+body[data-spider="shalnark"]  .bio { border-left-color: var(--shalnark)  !important; }
+body[data-spider="shizuku"]   .bio { border-left-color: var(--shizuku)   !important; }
+body[data-spider="machi"]     .bio { border-left-color: var(--machi)     !important; }
+body[data-spider="uvogin"]    .bio { border-left-color: var(--uvogin)    !important; }
+body[data-spider="bonolenov"] .bio { border-left-color: var(--bonolenov) !important; }
+body[data-spider="pakunoda"]  .bio { border-left-color: var(--pakunoda)  !important; }

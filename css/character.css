@@ -1,0 +1,43 @@
+/* Подключается ПОСЛЕ style.css. Общий стиль страниц персонажей. */
+
+/* затемнение к краям */
+.bg-vignette {
+  background:
+    radial-gradient(ellipse at center, transparent 30%, rgba(0, 0, 0, .85) 100%);
+}
+/*страница*/
+.char-page { max-width: 1300px; }
+.char-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.main-chars a.current { color: var(--white); padding-left: 6px; }
+
+/* текст о персонаже*/
+.bio {
+  padding: 24px 26px;
+  background: var(--panel);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gon);
+}
+.bio h2 {
+  margin: 22px 0 8px;
+  font-family: var(--font-head); font-weight: 400; font-size: 1.3rem;
+  color: var(--white);
+}
+.bio h2:first-child { margin-top: 0; }
+.bio p { margin-bottom: 12px; }
+
+/* карточки в две колонки*/
+.char-cards .section-title { margin-bottom: 16px; }
+.count { font-size: 1rem; color: var(--steel); font-family: var(--font-body); }
+.char-cards .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+@media (max-width: 900px) {
+  .char-grid { grid-template-columns: 1fr; }
+  .char-bg { width: 100vw; height: 45vh; opacity: .45; }
+}

@@ -1,0 +1,29 @@
+/* Страницы пауков: текст слева, 6 картинок справа */
+.bio h3 { 
+  margin: 14px 0 8px; 
+  font-size: 1.05rem; 
+  color: var(--steel); 
+}
+.gallery { 
+  display: grid; 
+  grid-template-columns: repeat(2, minmax(0, 1fr)); 
+  gap: 16px; 
+}   /* 3 в ряд: repeat(3, ...) */
+.pic {
+  display: grid; 
+  place-items: center;
+  aspect-ratio: 3 / 4; 
+  overflow: hidden;
+  background: #0b0a10; 
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6);
+}
+.pic img { 
+  width: 100%; 
+  height: 100%; 
+  object-fit: cover; 
+}
+.pic span { 
+  font-size: .85rem; 
+  color: var(--steel); 
+}
