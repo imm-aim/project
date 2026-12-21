@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hunter × Hunter — фан-сайт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <script src="js/settings.js"></script>
+</head>
+<body>
+
+  <div class="bg bg-chains" aria-hidden="true"></div>
+  <div class="bg bg-vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="index.html" class="logo" aria-label="Hunter × Hunter"><img src="img/logo.svg" alt="Hunter × Hunter"></a>
+    <nav class="topnav">
+      <a href="index.html#anime">Аниме</a>
+      <a href="pages/manga.html">Манга</a>
+      <a href="pages/cards.html">Карточки</a>
+      <a href="pages/my_cards.html">Мои карточки</a>
+      <a href="#">Настройки</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="side-lists">
+        <h2 class="side-title">Персонажи</h2>
+        <ul class="main-chars">
+          <li><a href="pages/gon.html" data-char="gon"><img src="img/avatar/gon.svg" alt="">Гон</a></li>
+          <li><a href="pages/killua.html" data-char="killua"><img src="img/avatar/killua.svg" alt="">Киллуа</a></li>
+          <li><a href="pages/hisoka.html" data-char="hisoka"><img src="img/avatar/hisoka.svg" alt="">Хисока</a></li>
+          <li><a href="pages/kurapika.html" data-char="kurapika"><img src="img/avatar/kurapika.svg" alt="">Курапика</a></li>
+          <li><a href="pages/leorio.html" data-char="leorio"><img src="img/avatar/leorio.svg" alt="">Леорио</a></li>
+        </ul>
+        <h3 class="side-sub">Другие</h3>
+        <ul class="other-chars">
+          <li><a href="#">Иллуми</a></li>
+          <li><a href="#">Нетеро</a></li>
+          <li><a href="#">Бисквит</a></li>
+          <li><a href="#">Гин</a></li>
+        </ul>
+      </div>
+
+      <a href="pages/spiders.html" class="spiders"><img src="img/spider.svg" alt=""><span>Пауки</span><small>Злодейская сеть</small></a>
+    </aside>
+
+    <main class="content">
+
+      <section class="exam" aria-labelledby="examTitle">
+        <img class="exam-bg" src="img/exam1.jpeg" alt="">
+        <div class="exam-panel" id="examPanel">
+          <h2 id="examTitle">Тест на охотника</h2>
+          <p>Ответь на вопросы. Чем больше верных ответов, тем выше ранг карточки.</p>
+          <button class="btn" id="examStart" type="button">Начать экзамен</button>
+        </div>
+      </section>
+
+      <section class="reels">
+        <div class="reel-col" id="anime">
+          <a href="#" class="reel-label">Аниме</a>
+          <div class="reel"><div class="reel-track">
+            <img class="reel-item" src="img/anime2.jpg" alt="">
+            <img class="reel-item" src="img/anime1.jpg" alt="">
+            <img class="reel-item" src="img/anime3.jpg" alt="">
+            <img class="reel-item" src="img/anime4.jpg" alt="">
+          </div></div>
+        </div>
+
+        <div class="reel-col" id="manga">
+          <a href="pages/manga.html" class="reel-label">Манга</a>
+          <div class="reel"><div class="reel-track">
+            <img class="reel-item manga-top" src="img/manga1.jpg" alt="">
+            <img class="reel-item manga-bottom" src="img/manga2.jpg" alt="">
+            <img class="reel-item" src="img/manga3.jpg" alt="">
+          </div></div>
+        </div>
+
+        <div class="reel-col" id="cards">
+          <a href="pages/cards.html" class="reel-label">Карточки</a>
+          <div class="reel"><div class="reel-track"></div></div>
+        </div>
+      </section>
+
+      <section class="opening">
+        <h2 class="section-title">Опенинг</h2>
+        <div class="video-box">
+          <video id="opening" autoplay loop playsinline poster="img/poster-phantom.png">
+            <source src="video/opening.mp4" type="video/mp4">
+          </video>
+          <div class="video-controls">
+            <button type="button" id="vPlay" class="v-btn">Пауза</button>
+            <button type="button" id="vMute" class="v-btn">Выключить звук</button>
+          </div>
+          <p class="video-hint" id="vHint" hidden>Нажми в любом месте, чтобы включить звук</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="js/cards_data.js"></script>
+  <script src="js/collection.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
