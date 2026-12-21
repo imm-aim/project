@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Пауки — закрытая сеть</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/spiders.css">
+  <link rel="stylesheet" href="../css/settings.css">
+  <script src="../js/settings.js"></script>
+</head>
+<body class="loading">
+
+  <!-- ЗАГРУЗКА: паутина по очереди затягивает экран, затем появляется паук -->
+  <div class="loader" id="loader" aria-live="polite">
+    <img class="net n-tl" src="../img/net1.svg" alt="">
+    <img class="net n-tr" src="../img/net2.svg" alt="">
+    <img class="net n-br" src="../img/net3.svg" alt="">
+    <img class="net n-bl" src="../img/net4.svg" alt="">
+    <img class="net n-ml" src="../img/net5.svg" alt="">
+    <img class="net n-mr" src="../img/net6.svg" alt="">
+    <img class="loader-spider" src="../img/sp1.svg" alt="">
+    <p class="loader-text">Подключение к сети… <b id="pct">0%</b></p>
+  </div>
+
+  <div class="bg bg-chains" aria-hidden="true"></div>
+  <div class="bg bg-vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="../index.html" class="logo" aria-label="Hunter × Hunter"><img src="../img/logo.svg" alt="Hunter × Hunter"></a>
+    <nav class="topnav">
+      <a href="../index.html#anime">Аниме</a>
+      <a href="manga.html">Манга</a>
+      <a href="cards.html">Карточки</a>
+      <a href="my_cards.html">Мои карточки</a>
+      <a href="#">Настройки</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="side-lists">
+        <h2 class="side-title">Пауки</h2>
+        <ul class="main-chars">
+          <li><a href="kuroro.html"><img src="../img/spiders/kuroro.svg" alt="">Куроро</a></li>
+          <li><a href="nobunaga.html"><img src="../img/spiders/nobunaga.svg" alt="">Нобунага</a></li>
+          <li><a href="franklin.html"><img src="../img/spiders/franclin.svg" alt="">Франклин</a></li>
+          <li><a href="phinks.html"><img src="../img/spiders/finks.svg" alt="">Финкс</a></li>
+          <li><a href="hisoka1.html"><img src="../img/spiders/hisoka1.svg" alt="">Хисока</a></li>
+          <li><a href="kortopi.html"><img src="../img/spiders/kortopi.svg" alt="">Кортопи</a></li>
+          <li><a href="feitan.html"><img src="../img/spiders/feitan.svg" alt="">Феитан</a></li>
+          <li><a href="shalnark.html"><img src="../img/spiders/shalnark.svg" alt="">Шалнарк</a></li>
+          <li><a href="shizuku.html"><img src="../img/spiders/shizuku.svg" alt="">Шизуку</a></li>
+          <li><a href="machi.html"><img src="../img/spiders/machi.svg" alt="">Мачи</a></li>
+          <li><a href="uvogin.html"><img src="../img/spiders/uwogin.svg" alt="">Увогин</a></li>
+          <li><a href="bonolenov.html"><img src="../img/spiders/bonolenov.svg" alt="">Боноленов</a></li>
+          <li><a href="pakunoda.html"><img src="../img/spiders/pakunoda.svg" alt="">Пакунода</a></li>
+        </ul>
+      </div>
+
+      <a href="../index.html" class="hunters">
+        <img src="../img/logo.svg" alt="">
+        <span>Хантеры</span>
+        <small>Вернуться на свет</small>
+      </a>
+    </aside>
+
+    <main class="content">
+
+      <!-- ЗАКРЫТЫЙ ДОСТУП -->
+      <section class="gate" id="gate">
+        <div class="eye">
+          <img class="eye-closed" src="../img/eye-close.svg" alt="">
+          <img class="eye-open" src="../img/eye-open.svg" alt="">
+        </div>
+        <h1>Закрытая сеть</h1>
+        <p>Чтобы войти, введите пароль.</p>
+        <form id="gateForm" autocomplete="off">
+          <input type="password" id="pass" placeholder="Пароль" aria-label="Пароль">
+          <button class="btn" type="submit">Войти</button>
+        </form>
+        <p class="gate-err" id="err" role="alert"></p>
+      </section>
+
+      <!-- СОДЕРЖИМОЕ ПОСЛЕ ВХОДА -->
+      <section id="vault" hidden>
+        <h1 class="page-title">Добро пожаловать в сеть</h1>
+        <p class="page-lead">Проверь, насколько хорошо ты знаешь Пауков.</p>
+        <div class="quiz" id="quiz">
+          <div class="quiz-bar"><i id="qBar"></i></div>
+          <p class="quiz-step" id="qStep"></p>
+          <div id="qBody"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../js/spiders.js"></script>
+  <script src="../js/spiders-quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Манга — Hunter × Hunter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/manga.css">
+  <link rel="stylesheet" href="../css/settings.css">
+  <script src="../js/settings.js"></script>
+</head>
+<body>
+
+  <div class="bg bg-chains" aria-hidden="true"></div>
+  <div class="bg bg-vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="../index.html" class="logo" aria-label="Hunter × Hunter"><img src="../img/logo.svg" alt="Hunter × Hunter"></a>
+    <nav class="topnav">
+      <a href="../index.html#anime">Аниме</a>
+      <a href="manga.html" class="active">Манга</a>
+      <a href="cards.html">Карточки</a>
+      <a href="my-cards.html">Мои карточки</a>
+      <a href="#">Настройки</a>
+    </nav>
+  </header>
+
+  <div class="layout">
+
+    <aside class="sidebar">
+      <div class="side-lists">
+        <h2 class="side-title">Персонажи</h2>
+        <ul class="main-chars">
+          <li><a href="gon.html" data-char="gon"><img src="../img/avatar/gon.svg" alt="">Гон</a></li>
+          <li><a href="killua.html" data-char="killua"><img src="../img/avatar/killua.svg" alt="">Киллуа</a></li>
+          <li><a href="hisoka.html" data-char="hisoka"><img src="../img/avatar/hisoka.svg" alt="">Хисока</a></li>
+          <li><a href="kurapika.html" data-char="kurapika"><img src="../img/avatar/kurapika.svg" alt="">Курапика</a></li>
+          <li><a href="leorio.html" data-char="leorio"><img src="../img/avatar/leorio.svg" alt="">Леорио</a></li>
+        </ul>
+        <h3 class="side-sub">Другие</h3>
+        <ul class="other-chars">
+          <li><a href="#">Иллуми</a></li>
+          <li><a href="#">Нетеро</a></li>
+          <li><a href="#">Бисквит</a></li>
+          <li><a href="#">Гин</a></li>
+        </ul>
+      </div>
+
+      <a href="spiders.html" class="spiders"><img src="../img/spider.svg" alt=""><span>Пауки</span><small>Злодейская сеть</small></a>
+    </aside>
+
+    <main class="content">
+      <section class="manga">
+
+        <img class="manga-cover" src="../img/manga/cover.jpg" alt="Обложка манги">
+        <h1 class="manga-title">Хантер × Хантер</h1>
+
+        <dl class="manga-meta">
+          <div><dt>Тип</dt><dd>Манга</dd></div>
+          <div><dt>Статус</dt><dd>Онгоинг</dd></div>
+          <div><dt>Год выпуска</dt><dd>2011</dd></div>
+          <div><dt><img src="../img/star.svg" alt="">Оценка</dt><dd>9.3</dd></div>
+        </dl>
+
+        <div id="overview">
+          <div class="m-tabs">
+            <button type="button" class="btn" id="tabAbout">О тайтле</button>
+            <button type="button" class="btn" id="tabChapters">Главы (5)</button>
+          </div>
+
+          <div class="m-about" id="about">
+            <p>Двенадцатилетний Гон живёт на Китовом острове и верит, что его отец давно погиб. Узнав, что тот жив и стал знаменитым Охотником, мальчик отправляется на экзамен, чтобы пройти путь отца и найти его. По дороге Гон знакомится с Киллуа, Курапикой и Леорио, и вместе они попадают в мир, где за каждым сокровищем стоит опасность, а дружба проверяется на прочность.</p>
+            <div class="tags">
+              <span class="tag">боевик</span>
+              <span class="tag">сёнен</span>
+              <span class="tag">боевые искусства</span>
+              <span class="tag">дружба</span>
+              <span class="tag">драма</span>
+              <span class="tag">комедия</span>
+              <span class="tag">приключения</span>
+              <span class="tag">фэнтези</span>
+              <span class="tag">волшебные существа</span>
+              <span class="tag">артефакты</span>
+              <span class="tag">навыки/способности</span>
+            </div>
+          </div>
+
+          <div id="chapters" hidden>
+            <ul class="ch-list" id="chList"></ul>
+          </div>
+        </div>
+
+        <section class="reader fit-h" id="reader" hidden>
+          <div class="rd-bar">
+            <button type="button" class="btn" id="rdBack">← К главам</button>
+            <span class="rd-title" id="rdTitle"></span>
+            <div class="rd-ctrl">
+              <button type="button" class="btn" id="rdPrev">‹ Назад</button>
+              <button type="button" class="btn" id="rdNext">Вперёд ›</button>
+              <button type="button" class="btn" id="rdFit">↔ По ширине</button>
+            </div>
+          </div>
+          <div class="rd-stage" id="rdStage"><img id="rdImg" alt=""></div>
+        </section>
+
+      </section>
+    </main>
+  </div>
+
+  <script src="../js/manga.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мои карточки — Hunter × Hunter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/mycards.css">
+  <link rel="stylesheet" href="../css/settings.css">
+  <script src="../js/settings.js"></script>
+</head>
+<body>
+
+  <div class="bg bg-chains" aria-hidden="true"></div>
+  <div class="bg bg-vignette" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="../index.html" class="logo" aria-label="Hunter × Hunter"><img src="../img/logo.svg" alt="Hunter × Hunter"></a>
+    <nav class="topnav">
+      <a href="../index.html#anime">Аниме</a>
+      <a href="manga.html">Манга</a>
+      <a href="cards.html">Карточки</a>
+      <a href="my_cards.html" class="active">Мои карточки</a>
+      <a href="#">Настройки</a>
+    </nav>
+  </header>
+
+  <main class="my-wrap">
+    <h1 class="page-title">Мои карточки</h1>
+    <div class="my-bar">
+      <p class="page-lead" id="info"></p>
+      <button type="button" class="btn" id="reset" hidden>Очистить коллекцию</button>
+    </div>
+    <div id="catalog"></div>
+  </main>
+
+  <script src="../js/cards_data.js"></script>
+  <script src="../js/collection.js"></script>
+  <script src="../js/my-cards.js"></script>
+</body>
+</html>
